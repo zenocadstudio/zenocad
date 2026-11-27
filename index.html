@@ -1,281 +1,272 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEON HOME PRO</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070914">
+  <meta name="description" content="NEXUS: esplora un universo digitale pieno di pianeti, stelle e scoperte.">
+  <title>NEXUS — Digital Universe</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
-<div class="app">
+  <canvas id="stars"></canvas>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-    <aside class="sidebar">
-        <div class="brand">⚡ NEON<span>HOME</span></div>
-        <p class="side-label">MENU PRINCIPALE</p>
+  <header class="navbar">
+    <a href="#" class="logo">
+      <span class="logo-icon">✦</span>
+      NEXUS<span class="logo-dot">.</span>
+    </a>
 
-        <a href="#dashboard" class="nav active">◈ Dashboard</a>
-        <a href="#rooms" class="nav">⌂ Ambienti</a>
-        <a href="#devices" class="nav">▣ Dispositivi</a>
-        <a href="#energy" class="nav">ϟ Energia</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#universe">Universo</a>
+      <a href="#discover">Scoperte</a>
+    </nav>
 
-        <div class="sidebar-bottom">
-            <div class="online-box">
-                <span class="dot"></span>
-                SISTEMA ONLINE
-            </div>
-            <p>NEON HOME PRO</p>
-            <small>Versione 2.0</small>
+    <button class="menu-button" id="menuButton" aria-label="Apri menu">
+      ☰
+    </button>
+
+    <a href="#universe" class="nav-button">Esplora ↗</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          DIGITAL UNIVERSE
         </div>
-    </aside>
 
-    <main class="main" id="dashboard">
+        <h1>
+          Oltre i confini<br>
+          <span class="gradient-text">dell'universo.</span>
+        </h1>
 
-        <header class="topbar">
-            <div>
-                <p class="eyebrow">SMART HOME / CONTROL CENTER</p>
-                <h2>Centro di controllo</h2>
-            </div>
-            <div class="time-box">
-                <div id="clock">00:00:00</div>
-                <span id="date">Caricamento data...</span>
-            </div>
-        </header>
+        <p class="hero-description">
+          Un viaggio interattivo tra pianeti, galassie e misteri.
+          Esplora l'ignoto e scopri un universo di possibilità.
+        </p>
 
-        <section class="hero">
-            <div class="hero-content">
-                <span class="hero-tag">● SISTEMA OPERATIVO</span>
-                <h1>Benvenuto nella<br><span>NEON HOME.</span></h1>
-                <p>La tecnologia della tua casa, sotto il tuo controllo.</p>
-                <a href="#rooms" class="hero-button">ESPLORA LA CASA ↘</a>
-            </div>
-            <div class="hero-graphic">
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-                <div class="house">⌂</div>
-                <div class="graphic-label">SMART<br>ENVIRONMENT</div>
-            </div>
-        </section>
+        <div class="hero-actions">
+          <a href="#universe" class="primary-button">
+            Inizia il viaggio <span>↗</span>
+          </a>
+          <a href="#discover" class="secondary-button">
+            Scopri di più
+          </a>
+        </div>
 
-        <section class="quick-stats">
-            <div class="quick-card">
-                <span>DISPOSITIVI ATTIVI</span>
-                <strong id="activeCount">0</strong>
-                <small>Dispositivi accesi</small>
-            </div>
-            <div class="quick-card">
-                <span>TEMPERATURA</span>
-                <strong><b id="tempStat">22</b>°C</strong>
-                <small>Temperatura impostata</small>
-            </div>
-            <div class="quick-card">
-                <span>CONSUMO STIMATO</span>
-                <strong><b id="energyStat">0.00</b> <small>kW</small></strong>
-                <small>Valore simulato</small>
-            </div>
-            <div class="quick-card">
-                <span>SICUREZZA</span>
-                <strong class="safe-text" id="securityStat">OFF</strong>
-                <small>Protezione simulata</small>
-            </div>
-        </section>
+        <div class="hero-stats">
+          <div>
+            <strong>∞</strong>
+            <span>Possibilità</span>
+          </div>
+          <div>
+            <strong>01</strong>
+            <span>Nuovo mondo</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Esplorabile</span>
+          </div>
+        </div>
+      </div>
 
-        <section class="section" id="rooms">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">YOUR ENVIRONMENT</p>
-                    <h2>La tua casa</h2>
-                </div>
-                <span class="section-badge">4 AMBIENTI</span>
-            </div>
+      <div class="solar-system">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="sun"></div>
+        <div class="planet planet-one"></div>
+        <div class="planet planet-two"></div>
+        <div class="planet planet-three"></div>
+        <div class="planet planet-four"></div>
+        <div class="solar-label">SECTOR 001</div>
+      </div>
 
-            <div class="house-layout">
-                <div class="floor-plan">
-                    <div class="floor-title">PIANTINA INTERATTIVA</div>
-                    <div class="floor-grid">
-                        <button class="room room-living selected"
-                            onclick="selectRoom('living')">
-                            <span>🛋️</span>
-                            <b>Soggiorno</b>
-                            <small id="livingIndicator">● OFF</small>
-                        </button>
-                        <button class="room room-kitchen"
-                            onclick="selectRoom('kitchen')">
-                            <span>🍽️</span>
-                            <b>Cucina</b>
-                            <small id="kitchenIndicator">● OFF</small>
-                        </button>
-                        <button class="room room-bedroom"
-                            onclick="selectRoom('bedroom')">
-                            <span>🛏️</span>
-                            <b>Camera</b>
-                            <small id="bedroomIndicator">● OFF</small>
-                        </button>
-                        <button class="room room-bathroom"
-                            onclick="selectRoom('bathroom')">
-                            <span>🚿</span>
-                            <b>Bagno</b>
-                            <small id="bathroomIndicator">● OFF</small>
-                        </button>
-                    </div>
-                    <p class="floor-hint">SELEZIONA UNA STANZA PER CONTROLLARLA</p>
-                </div>
+      <div class="scroll-indicator">
+        <span></span>
+        SCROLL TO EXPLORE
+      </div>
+    </section>
 
-                <div class="room-details">
-                    <p class="eyebrow">ROOM CONTROL</p>
-                    <div class="room-heading">
-                        <span id="roomIcon">🛋️</span>
-                        <h3 id="roomName">Soggiorno</h3>
-                    </div>
-                    <p class="muted">Controllo illuminazione ambiente</p>
+    <section class="universe-section section" id="universe">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">01 / THE UNIVERSE</div>
+          <h2>Seleziona il tuo <span class="gradient-text">mondo.</span></h2>
+          <p>Ogni pianeta nasconde una storia. Quale vuoi esplorare?</p>
+        </div>
+        <div class="planet-counter">
+          <strong id="planetCount">06</strong>
+          <span>MONDI DISPONIBILI</span>
+        </div>
+      </div>
 
-                    <div class="light-status">
-                        <div>
-                            <span class="light-circle" id="lightCircle"></span>
-                            <b id="lightText">Luce spenta</b>
-                        </div>
-                        <button class="switch" id="lightSwitch"
-                            onclick="toggleLight()">
-                            <span></span>
-                        </button>
-                    </div>
+      <div class="search-wrapper">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="planetSearch"
+          placeholder="Cerca un pianeta..."
+          aria-label="Cerca un pianeta"
+        >
+      </div>
 
-                    <label class="range-label">
-                        Intensità luce
-                        <b id="brightnessValue">70%</b>
-                    </label>
-                    <input type="range" min="0" max="100" value="70"
-                        id="brightness" oninput="changeBrightness()">
+      <div class="planet-grid" id="planetGrid">
 
-                    <div class="room-extra">
-                        <span>● STATO AMBIENTE</span>
-                        <b id="roomState">STANDBY</b>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <article class="planet-card" data-planet="aurelia">
+          <div class="card-top">
+            <span class="planet-number">PLANET 001</span>
+            <span class="planet-tag">HOT</span>
+          </div>
+          <div class="planet-art aurelia-art"><div></div></div>
+          <h3>Aurelia</h3>
+          <p>Il pianeta delle tempeste dorate.</p>
+          <div class="card-bottom">
+            <span>★ Sistema solare</span>
+            <button class="explore-button" data-open="aurelia">Esplora ↗</button>
+          </div>
+        </article>
 
-        <section class="section" id="devices">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">DEVICE MANAGEMENT</p>
-                    <h2>Dispositivi intelligenti</h2>
-                </div>
-            </div>
+        <article class="planet-card" data-planet="nyx">
+          <div class="card-top">
+            <span class="planet-number">PLANET 002</span>
+            <span class="planet-tag purple-tag">RARE</span>
+          </div>
+          <div class="planet-art nyx-art"><div></div></div>
+          <h3>Nyx</h3>
+          <p>Un mondo avvolto nell'oscurità.</p>
+          <div class="card-bottom">
+            <span>✦ Zona remota</span>
+            <button class="explore-button" data-open="nyx">Esplora ↗</button>
+          </div>
+        </article>
 
-            <div class="device-grid">
+        <article class="planet-card" data-planet="oceanis">
+          <div class="card-top">
+            <span class="planet-number">PLANET 003</span>
+            <span class="planet-tag blue-tag">WATER</span>
+          </div>
+          <div class="planet-art oceanis-art"><div></div></div>
+          <h3>Oceanis</h3>
+          <p>Un oceano infinito tra le stelle.</p>
+          <div class="card-bottom">
+            <span>≈ Settore blu</span>
+            <button class="explore-button" data-open="oceanis">Esplora ↗</button>
+          </div>
+        </article>
 
-                <div class="device-card">
-                    <div class="device-icon">🌡️</div>
-                    <div class="device-top">
-                        <span>CLIMATIZZAZIONE</span>
-                        <span class="mini-dot"></span>
-                    </div>
-                    <h3>Termostato</h3>
-                    <div class="big-number"><span id="tempValue">22</span>°C</div>
-                    <input type="range" min="16" max="30" value="22"
-                        id="temperature" oninput="changeTemp()">
-                    <div class="range-ends"><span>16°C</span><span>30°C</span></div>
-                </div>
+        <article class="planet-card" data-planet="ignis">
+          <div class="card-top">
+            <span class="planet-number">PLANET 004</span>
+            <span class="planet-tag red-tag">EXTREME</span>
+          </div>
+          <div class="planet-art ignis-art"><div></div></div>
+          <h3>Ignis</h3>
+          <p>Un mondo di vulcani e lava.</p>
+          <div class="card-bottom">
+            <span>♨ Zona calda</span>
+            <button class="explore-button" data-open="ignis">Esplora ↗</button>
+          </div>
+        </article>
 
-                <div class="device-card">
-                    <div class="device-icon">🌀</div>
-                    <div class="device-top">
-                        <span>VENTILAZIONE</span>
-                        <span class="mini-dot"></span>
-                    </div>
-                    <h3>Ventilatore</h3>
-                    <p class="device-description" id="fanText">Spento</p>
-                    <button class="neon-button" id="fanButton"
-                        onclick="toggleFan()">ATTIVA VENTOLA</button>
-                    <label class="range-label">Velocità <b id="fanSpeedValue">1</b></label>
-                    <input type="range" min="1" max="5" value="1"
-                        id="fanSpeed" oninput="changeFanSpeed()">
-                </div>
+        <article class="planet-card" data-planet="glacius">
+          <div class="card-top">
+            <span class="planet-number">PLANET 005</span>
+            <span class="planet-tag blue-tag">ICE</span>
+          </div>
+          <div class="planet-art glacius-art"><div></div></div>
+          <h3>Glacius</h3>
+          <p>Un deserto di ghiaccio luminoso.</p>
+          <div class="card-bottom">
+            <span>❄ Zona fredda</span>
+            <button class="explore-button" data-open="glacius">Esplora ↗</button>
+          </div>
+        </article>
 
-                <div class="device-card">
-                    <div class="device-icon">🛡️</div>
-                    <div class="device-top">
-                        <span>SICUREZZA</span>
-                        <span class="mini-dot"></span>
-                    </div>
-                    <h3>Protezione casa</h3>
-                    <p class="device-description" id="alarmText">Sistema disattivato</p>
-                    <button class="neon-button" id="alarmButton"
-                        onclick="toggleSecurity()">ATTIVA ALLARME</button>
-                </div>
-            </div>
-        </section>
+        <article class="planet-card" data-planet="verdantis">
+          <div class="card-top">
+            <span class="planet-number">PLANET 006</span>
+            <span class="planet-tag green-tag">LIFE</span>
+          </div>
+          <div class="planet-art verdantis-art"><div></div></div>
+          <h3>Verdantis</h3>
+          <p>Foreste aliene e natura sconosciuta.</p>
+          <div class="card-bottom">
+            <span>❀ Zona verde</span>
+            <button class="explore-button" data-open="verdantis">Esplora ↗</button>
+          </div>
+        </article>
 
-        <section class="section">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">QUICK AUTOMATIONS</p>
-                    <h2>Modalità intelligenti</h2>
-                </div>
-            </div>
+      </div>
 
-            <div class="scene-grid">
-                <button class="scene" onclick="setScene('relax')">
-                    <span>🌙</span>
-                    <b>Modalità relax</b>
-                    <small>Luce soffusa e tranquillità</small>
-                </button>
-                <button class="scene" onclick="setScene('night')">
-                    <span>🌃</span>
-                    <b>Modalità notte</b>
-                    <small>Disattiva le luci</small>
-                </button>
-                <button class="scene" onclick="setScene('away')">
-                    <span>🚪</span>
-                    <b>Fuori casa</b>
-                    <small>Sicurezza attiva</small>
-                </button>
-                <button class="scene" onclick="setScene('normal')">
-                    <span>☀️</span>
-                    <b>Modalità normale</b>
-                    <small>Impostazioni standard</small>
-                </button>
-            </div>
-            <p id="sceneMessage" class="scene-message">Seleziona una modalità per iniziare.</p>
-        </section>
+      <p class="empty-message" id="emptyMessage" hidden>
+        Nessun pianeta trovato. Prova un'altra ricerca.
+      </p>
+    </section>
 
-        <section class="section" id="energy">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">ENERGY MONITOR</p>
-                    <h2>Monitoraggio energetico</h2>
-                </div>
-                <span class="section-badge">SIMULAZIONE</span>
-            </div>
+    <section class="discovery-section section" id="discover">
+      <div class="discovery-card">
+        <div class="discovery-copy">
+          <div class="eyebrow">02 / DAILY DISCOVERY</div>
+          <h2>Una curiosità.<br><span class="gradient-text">Ogni giorno.</span></h2>
+          <p id="factText">
+            Lo spazio è pieno di fenomeni incredibili. Premi il pulsante
+            e scopri qualcosa di nuovo.
+          </p>
+          <button class="primary-button" id="factButton">
+            Nuova scoperta ✦
+          </button>
+        </div>
+        <div class="discovery-visual">
+          <div class="discovery-ring ring-one"></div>
+          <div class="discovery-ring ring-two"></div>
+          <div class="discovery-star">✦</div>
+          <span class="discovery-orbit">UNKNOWN / 001</span>
+        </div>
+      </div>
+    </section>
 
-            <div class="energy-panel">
-                <div class="energy-info">
-                    <p>CONSUMO ATTUALE STIMATO</p>
-                    <h2><span id="energyBig">0.00</span> <small>kW</small></h2>
-                    <span class="energy-note">In base ai dispositivi attivi</span>
-                </div>
-                <div class="chart">
-                    <div class="bar-item"><div class="bar" style="height:35%"></div><span>LUN</span></div>
-                    <div class="bar-item"><div class="bar" style="height:55%"></div><span>MAR</span></div>
-                    <div class="bar-item"><div class="bar" style="height:42%"></div><span>MER</span></div>
-                    <div class="bar-item"><div class="bar" style="height:75%"></div><span>GIO</span></div>
-                    <div class="bar-item"><div class="bar" style="height:60%"></div><span>VEN</span></div>
-                    <div class="bar-item"><div class="bar" style="height:90%"></div><span>SAB</span></div>
-                    <div class="bar-item"><div class="bar" style="height:48%"></div><span>DOM</span></div>
-                </div>
-            </div>
-        </section>
+    <section class="mission-section section">
+      <div class="eyebrow">03 / YOUR MISSION</div>
+      <h2>Il viaggio è appena <span class="gradient-text">iniziato.</span></h2>
+      <p>L'universo è immenso. La prossima scoperta potrebbe essere la tua.</p>
+      <a href="#universe" class="primary-button">Torna all'universo ↗</a>
+    </section>
+  </main>
 
-        <footer>
-            <b>⚡ NEON HOME PRO</b>
-            <p>SMART HOME CONTROL SYSTEM · VERSION 2.0</p>
-            <p>PROGETTO DIMOSTRATIVO · 2026</p>
-        </footer>
+  <footer class="footer">
+    <a href="#" class="logo">✦ NEXUS<span class="logo-dot">.</span></a>
+    <p>Un universo digitale da esplorare.</p>
+    <span>© 2026 NEXUS — Fan-made fictional universe</span>
+  </footer>
 
-    </main>
-</div>
+  <!-- Finestra informazioni pianeta -->
+  <div class="modal" id="planetModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Chiudi">✕</button>
+      <div class="modal-planet" id="modalPlanet"></div>
+      <div class="eyebrow" id="modalNumber">PLANET 001</div>
+      <h2 id="modalTitle">Aurelia</h2>
+      <p id="modalDescription"></p>
+      <div class="modal-info">
+        <div><span>TIPO</span><strong id="modalType"></strong></div>
+        <div><span>CLIMA</span><strong id="modalClimate"></strong></div>
+        <div><span>STATO</span><strong>SCOPERTA</strong></div>
+      </div>
+      <button class="primary-button modal-done" id="modalDone">Continua a esplorare</button>
+    </div>
+  </div>
 
-<script src="script.js"></script>
+  <button class="top-button" id="topButton" aria-label="Torna in alto">↑</button>
+
 </body>
 </html>
