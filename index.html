@@ -3,170 +3,172 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MYSTERY 3D — Il caso della villa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#10141d">
+  <title>NEXUS CAD — Design Studio</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
-
-  <div class="background-glow"></div>
-
   <header class="topbar">
-    <a class="logo" href="#">M<span>Y</span>STERY</a>
-    <div class="top-status">
-      <span class="status-dot"></span>
-      CASO APERTO
+    <div class="brand"><span class="brand-mark">N</span><span>NEXUS <b>CAD</b></span></div>
+    <div class="project-name">
+      <span class="live-dot"></span>
+      <input id="projectName" value="Progetto senza titolo" aria-label="Nome progetto">
     </div>
-    <button class="icon-button" id="soundButton" aria-label="Attiva o disattiva audio">♫</button>
+    <div class="top-actions">
+      <button id="newProject" title="Nuovo progetto">＋</button>
+      <button id="saveProject" title="Salva progetto">▣ <span>Salva</span></button>
+      <button id="exportProject" title="Esporta progetto">⇩ <span>Esporta</span></button>
+      <button id="fullscreen" title="Schermo intero">⛶</button>
+    </div>
   </header>
 
-  <main class="game-shell">
-
-    <section class="intro">
-      <p class="eyebrow">FASCICOLO RISERVATO · N. 047</p>
-      <h1>IL SEGRETO<br><span>DELLA VILLA</span></h1>
-      <p class="intro-text">
-        Un diamante è scomparso durante la notte.
-        Nessuno è entrato. Nessuno è uscito.
-        Trova gli indizi e scopri la verità.
-      </p>
-      <div class="case-meta">
-        <span>📍 Villa Blackwood</span>
-        <span>🌙 Ore 23:47</span>
-        <span>🕵️ Detective</span>
+  <div class="app">
+    <aside class="toolbar">
+      <div class="tool-group">
+        <small>SELEZIONE</small>
+        <button class="tool active" data-tool="select" title="Seleziona">↖ <span>Seleziona</span></button>
+        <button class="tool" data-tool="pan" title="Sposta vista">✥ <span>Sposta vista</span></button>
       </div>
-    </section>
+      <div class="tool-group">
+        <small>DISEGNO 2D</small>
+        <button class="tool" data-tool="line" title="Linea">／ <span>Linea</span></button>
+        <button class="tool" data-tool="rect" title="Rettangolo">▱ <span>Rettangolo</span></button>
+        <button class="tool" data-tool="circle" title="Cerchio">◯ <span>Cerchio</span></button>
+      </div>
+      <div class="tool-group">
+        <small>MODELLAZIONE</small>
+        <button class="tool" data-add="box" title="Cubo">▦ <span>Cubo</span></button>
+        <button class="tool" data-add="sphere" title="Sfera">● <span>Sfera</span></button>
+        <button class="tool" data-add="cylinder" title="Cilindro">⬭ <span>Cilindro</span></button>
+        <button class="tool" data-add="cone" title="Cono">△ <span>Cono</span></button>
+      </div>
+      <div class="tool-group">
+        <small>MODIFICA 3D</small>
+        <button class="tool" data-transform="translate">✥ <span>Sposta</span></button>
+        <button class="tool" data-transform="rotate">⟳ <span>Ruota</span></button>
+        <button class="tool" data-transform="scale">⤢ <span>Scala</span></button>
+      </div>
+      <div class="tool-group">
+        <small>AZIONI</small>
+        <button class="tool" id="deleteObject">⌫ <span>Elimina</span></button>
+        <button class="tool" id="undo">↶ <span>Annulla</span></button>
+      </div>
+    </aside>
 
-    <section class="game-grid">
-
-      <div class="main-panel">
-        <div class="panel-heading">
-          <div>
-            <p class="eyebrow">ESPLORAZIONE</p>
-            <h2 id="roomTitle">Ingresso principale</h2>
-          </div>
-          <span class="room-number" id="roomNumber">01 / 04</span>
-        </div>
-
-        <div class="scene" id="scene">
-          <div class="scene-grid"></div>
-          <div class="scene-light"></div>
-
-          <div class="scene-content">
-            <div class="moon"></div>
-            <div class="window">
-              <div class="window-cross"></div>
-            </div>
-
-            <div class="wall-picture">?</div>
-
-            <div class="door">
-              <div class="door-knob"></div>
-            </div>
-
-            <div class="table">
-              <div class="table-top"></div>
-              <div class="table-leg left"></div>
-              <div class="table-leg right"></div>
-            </div>
-
-            <div class="vase">♜</div>
-            <div class="floor"></div>
-          </div>
-
-          <div class="scene-caption" id="sceneCaption">
-            La villa è silenziosa. Qualcosa non torna...
-          </div>
-        </div>
-
-        <div class="room-navigation">
-          <button class="nav-button" id="prevRoom">← Precedente</button>
-          <span id="roomName">INGRESSO</span>
-          <button class="nav-button" id="nextRoom">Successiva →</button>
-        </div>
-
-        <div class="investigation">
-          <div class="section-title">
-            <div>
-              <p class="eyebrow">COSA FARE</p>
-              <h3>Esamina la stanza</h3>
-            </div>
-            <span class="small-label">CLICCA SUGLI OGGETTI</span>
-          </div>
-          <div class="objects" id="objects"></div>
-        </div>
+    <main class="workspace">
+      <div class="view-tabs">
+        <button class="view-tab active" data-view="3d">◈ MODELLO 3D</button>
+        <button class="view-tab" data-view="2d">▤ DISEGNO 2D</button>
+        <div class="view-spacer"></div>
+        <span class="coordinates" id="coordinates">X: 0 · Y: 0 · Z: 0</span>
+        <button class="small-action" id="gridToggle">▦ Griglia</button>
       </div>
 
-      <aside class="side-panel">
-        <div class="side-card progress-card">
-          <p class="eyebrow">PROGRESSI</p>
-          <div class="progress-number">
-            <strong id="clueCount">0</strong>
-            <span> / 6 indizi</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-          <p class="muted" id="progressText">La tua indagine è appena iniziata.</p>
+      <section class="viewport" id="viewport">
+        <div id="view3d" class="view active">
+          <div class="viewport-label">MODEL SPACE <span>3D</span></div>
+          <div id="threeContainer"></div>
+          <div class="axis-widget">X <i>Y</i> Z</div>
+          <div class="view-hint">Trascina per ruotare · Rotella per zoom · Seleziona un oggetto</div>
         </div>
 
-        <div class="side-card">
-          <div class="section-title">
-            <h3>📓 Taccuino</h3>
-            <span class="small-label">INDIZI</span>
-          </div>
-          <div class="clue-list" id="clueList">
-            <p class="empty-state">Non hai ancora raccolto indizi.</p>
-          </div>
+        <div id="view2d" class="view">
+          <div class="viewport-label">DRAFTING SPACE <span>2D</span></div>
+          <canvas id="canvas2d"></canvas>
+          <div class="view-hint">Seleziona uno strumento e trascina per disegnare</div>
         </div>
 
-        <div class="side-card">
-          <div class="section-title">
-            <h3>👥 Sospettati</h3>
-          </div>
-          <div class="suspect-list">
-            <button class="suspect" data-suspect="elena">
-              <span class="suspect-avatar">👩🏻</span>
-              <span><strong>Elena</strong><small>La governante</small></span>
-              <span class="suspect-arrow">›</span>
-            </button>
-            <button class="suspect" data-suspect="marco">
-              <span class="suspect-avatar">🧔🏻</span>
-              <span><strong>Marco</strong><small>Il nipote</small></span>
-              <span class="suspect-arrow">›</span>
-            </button>
-            <button class="suspect" data-suspect="vittoria">
-              <span class="suspect-avatar">👩🏼</span>
-              <span><strong>Vittoria</strong><small>La collezionista</small></span>
-              <span class="suspect-arrow">›</span>
-            </button>
-          </div>
+        <div class="viewport-footer">
+          <span id="modeStatus">MODALITÀ 3D</span>
+          <span id="objectCount">0 OGGETTI</span>
+          <span id="zoomLabel">ZOOM 100%</span>
         </div>
+      </section>
 
-        <button class="solve-button" id="solveButton">
-          RISOLVI IL CASO <span>→</span>
-        </button>
-      </aside>
+      <div class="commandbar">
+        <span class="command-symbol">›</span>
+        <input id="commandInput" placeholder="Comando... es. BOX, SPHERE, DELETE, GRID" autocomplete="off">
+        <span class="command-help">INVIO</span>
+      </div>
+    </main>
 
-    </section>
+    <aside class="inspector">
+      <div class="inspector-tabs">
+        <button class="inspector-tab active" data-panel="properties">PROPRIETÀ</button>
+        <button class="inspector-tab" data-panel="layers">LIVELLI</button>
+      </div>
 
-    <footer>
-      MYSTERY 3D <span>·</span> UN'AVVENTURA INVESTIGATIVA
-    </footer>
-  </main>
+      <section class="inspector-panel active" id="propertiesPanel">
+        <div class="panel-heading">Oggetto selezionato</div>
+        <div id="emptyProperties" class="empty-properties">
+          <span>◇</span>
+          <p>Nessun oggetto selezionato</p>
+          <small>Seleziona un elemento nell'area di lavoro per modificarne le proprietà.</small>
+        </div>
+        <div id="objectProperties" hidden>
+          <label>Nome oggetto</label>
+          <input id="propName" type="text">
+          <label>Tipo</label>
+          <input id="propType" disabled>
+          <div class="property-section">POSIZIONE</div>
+          <div class="triple">
+            <label>X<input id="posX" type="number" step="0.1"></label>
+            <label>Y<input id="posY" type="number" step="0.1"></label>
+            <label>Z<input id="posZ" type="number" step="0.1"></label>
+          </div>
+          <div class="property-section">ROTAZIONE</div>
+          <div class="triple">
+            <label>X<input id="rotX" type="number" step="5"></label>
+            <label>Y<input id="rotY" type="number" step="5"></label>
+            <label>Z<input id="rotZ" type="number" step="5"></label>
+          </div>
+          <div class="property-section">DIMENSIONI</div>
+          <div class="triple">
+            <label>X<input id="sizeX" type="number" min="0.1" step="0.1"></label>
+            <label>Y<input id="sizeY" type="number" min="0.1" step="0.1"></label>
+            <label>Z<input id="sizeZ" type="number" min="0.1" step="0.1"></label>
+          </div>
+          <label>Colore</label>
+          <input id="propColor" type="color" value="#4d91ff">
+          <button class="danger-button" id="deleteSelected">Elimina oggetto</button>
+        </div>
+      </section>
 
-  <div class="modal-overlay" id="modal">
-    <div class="modal-card">
-      <button class="modal-close" id="closeModal">×</button>
-      <p class="eyebrow" id="modalEyebrow">ANALISI</p>
-      <h2 id="modalTitle">Oggetto misterioso</h2>
-      <p id="modalText"></p>
-      <div id="modalActions" class="modal-actions"></div>
-    </div>
+      <section class="inspector-panel" id="layersPanel">
+        <div class="panel-heading">Livelli di progetto</div>
+        <div class="layer-row"><span class="layer-dot blue"></span> 00 · Default <span>●</span></div>
+        <div class="layer-row"><span class="layer-dot green"></span> 01 · Struttura <span>●</span></div>
+        <div class="layer-row"><span class="layer-dot orange"></span> 02 · Dettagli <span>●</span></div>
+        <div class="layer-row"><span class="layer-dot purple"></span> 03 · Quote <span>●</span></div>
+        <p class="layer-note">Livelli dimostrativi: l'organizzazione degli oggetti per livello sarà un aggiornamento successivo.</p>
+      </section>
+
+      <div class="inspector-bottom">
+        <div class="status-line"><span class="live-dot"></span> Motore grafico attivo</div>
+        <small>NEXUS CAD · WEB EDITION</small>
+      </div>
+    </aside>
   </div>
 
-  <script src="script.js"></script>
+  <div class="mobile-bottom">
+    <button data-view="3d">◈ <span>3D</span></button>
+    <button data-view="2d">▤ <span>2D</span></button>
+    <button id="mobileTools">☷ <span>Strumenti</span></button>
+    <button id="mobileProperties">⚙ <span>Proprietà</span></button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <input type="file" id="openFile" accept=".json,application/json" hidden>
+
+  <script type="module" src="script.js"></script>
 </body>
 </html>
