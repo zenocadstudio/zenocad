@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON HOME PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">⚡ NEON<span>HOME</span></div>
+        <p class="side-label">MENU PRINCIPALE</p>
+
+        <a href="#dashboard" class="nav active">◈ Dashboard</a>
+        <a href="#rooms" class="nav">⌂ Ambienti</a>
+        <a href="#devices" class="nav">▣ Dispositivi</a>
+        <a href="#energy" class="nav">ϟ Energia</a>
+
+        <div class="sidebar-bottom">
+            <div class="online-box">
+                <span class="dot"></span>
+                SISTEMA ONLINE
+            </div>
+            <p>NEON HOME PRO</p>
+            <small>Versione 2.0</small>
+        </div>
+    </aside>
+
+    <main class="main" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">SMART HOME / CONTROL CENTER</p>
+                <h2>Centro di controllo</h2>
+            </div>
+            <div class="time-box">
+                <div id="clock">00:00:00</div>
+                <span id="date">Caricamento data...</span>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">● SISTEMA OPERATIVO</span>
+                <h1>Benvenuto nella<br><span>NEON HOME.</span></h1>
+                <p>La tecnologia della tua casa, sotto il tuo controllo.</p>
+                <a href="#rooms" class="hero-button">ESPLORA LA CASA ↘</a>
+            </div>
+            <div class="hero-graphic">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="house">⌂</div>
+                <div class="graphic-label">SMART<br>ENVIRONMENT</div>
+            </div>
+        </section>
+
+        <section class="quick-stats">
+            <div class="quick-card">
+                <span>DISPOSITIVI ATTIVI</span>
+                <strong id="activeCount">0</strong>
+                <small>Dispositivi accesi</small>
+            </div>
+            <div class="quick-card">
+                <span>TEMPERATURA</span>
+                <strong><b id="tempStat">22</b>°C</strong>
+                <small>Temperatura impostata</small>
+            </div>
+            <div class="quick-card">
+                <span>CONSUMO STIMATO</span>
+                <strong><b id="energyStat">0.00</b> <small>kW</small></strong>
+                <small>Valore simulato</small>
+            </div>
+            <div class="quick-card">
+                <span>SICUREZZA</span>
+                <strong class="safe-text" id="securityStat">OFF</strong>
+                <small>Protezione simulata</small>
+            </div>
+        </section>
+
+        <section class="section" id="rooms">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR ENVIRONMENT</p>
+                    <h2>La tua casa</h2>
+                </div>
+                <span class="section-badge">4 AMBIENTI</span>
+            </div>
+
+            <div class="house-layout">
+                <div class="floor-plan">
+                    <div class="floor-title">PIANTINA INTERATTIVA</div>
+                    <div class="floor-grid">
+                        <button class="room room-living selected"
+                            onclick="selectRoom('living')">
+                            <span>🛋️</span>
+                            <b>Soggiorno</b>
+                            <small id="livingIndicator">● OFF</small>
+                        </button>
+                        <button class="room room-kitchen"
+                            onclick="selectRoom('kitchen')">
+                            <span>🍽️</span>
+                            <b>Cucina</b>
+                            <small id="kitchenIndicator">● OFF</small>
+                        </button>
+                        <button class="room room-bedroom"
+                            onclick="selectRoom('bedroom')">
+                            <span>🛏️</span>
+                            <b>Camera</b>
+                            <small id="bedroomIndicator">● OFF</small>
+                        </button>
+                        <button class="room room-bathroom"
+                            onclick="selectRoom('bathroom')">
+                            <span>🚿</span>
+                            <b>Bagno</b>
+                            <small id="bathroomIndicator">● OFF</small>
+                        </button>
+                    </div>
+                    <p class="floor-hint">SELEZIONA UNA STANZA PER CONTROLLARLA</p>
+                </div>
+
+                <div class="room-details">
+                    <p class="eyebrow">ROOM CONTROL</p>
+                    <div class="room-heading">
+                        <span id="roomIcon">🛋️</span>
+                        <h3 id="roomName">Soggiorno</h3>
+                    </div>
+                    <p class="muted">Controllo illuminazione ambiente</p>
+
+                    <div class="light-status">
+                        <div>
+                            <span class="light-circle" id="lightCircle"></span>
+                            <b id="lightText">Luce spenta</b>
+                        </div>
+                        <button class="switch" id="lightSwitch"
+                            onclick="toggleLight()">
+                            <span></span>
+                        </button>
+                    </div>
+
+                    <label class="range-label">
+                        Intensità luce
+                        <b id="brightnessValue">70%</b>
+                    </label>
+                    <input type="range" min="0" max="100" value="70"
+                        id="brightness" oninput="changeBrightness()">
+
+                    <div class="room-extra">
+                        <span>● STATO AMBIENTE</span>
+                        <b id="roomState">STANDBY</b>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="devices">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DEVICE MANAGEMENT</p>
+                    <h2>Dispositivi intelligenti</h2>
+                </div>
+            </div>
+
+            <div class="device-grid">
+
+                <div class="device-card">
+                    <div class="device-icon">🌡️</div>
+                    <div class="device-top">
+                        <span>CLIMATIZZAZIONE</span>
+                        <span class="mini-dot"></span>
+                    </div>
+                    <h3>Termostato</h3>
+                    <div class="big-number"><span id="tempValue">22</span>°C</div>
+                    <input type="range" min="16" max="30" value="22"
+                        id="temperature" oninput="changeTemp()">
+                    <div class="range-ends"><span>16°C</span><span>30°C</span></div>
+                </div>
+
+                <div class="device-card">
+                    <div class="device-icon">🌀</div>
+                    <div class="device-top">
+                        <span>VENTILAZIONE</span>
+                        <span class="mini-dot"></span>
+                    </div>
+                    <h3>Ventilatore</h3>
+                    <p class="device-description" id="fanText">Spento</p>
+                    <button class="neon-button" id="fanButton"
+                        onclick="toggleFan()">ATTIVA VENTOLA</button>
+                    <label class="range-label">Velocità <b id="fanSpeedValue">1</b></label>
+                    <input type="range" min="1" max="5" value="1"
+                        id="fanSpeed" oninput="changeFanSpeed()">
+                </div>
+
+                <div class="device-card">
+                    <div class="device-icon">🛡️</div>
+                    <div class="device-top">
+                        <span>SICUREZZA</span>
+                        <span class="mini-dot"></span>
+                    </div>
+                    <h3>Protezione casa</h3>
+                    <p class="device-description" id="alarmText">Sistema disattivato</p>
+                    <button class="neon-button" id="alarmButton"
+                        onclick="toggleSecurity()">ATTIVA ALLARME</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">QUICK AUTOMATIONS</p>
+                    <h2>Modalità intelligenti</h2>
+                </div>
+            </div>
+
+            <div class="scene-grid">
+                <button class="scene" onclick="setScene('relax')">
+                    <span>🌙</span>
+                    <b>Modalità relax</b>
+                    <small>Luce soffusa e tranquillità</small>
+                </button>
+                <button class="scene" onclick="setScene('night')">
+                    <span>🌃</span>
+                    <b>Modalità notte</b>
+                    <small>Disattiva le luci</small>
+                </button>
+                <button class="scene" onclick="setScene('away')">
+                    <span>🚪</span>
+                    <b>Fuori casa</b>
+                    <small>Sicurezza attiva</small>
+                </button>
+                <button class="scene" onclick="setScene('normal')">
+                    <span>☀️</span>
+                    <b>Modalità normale</b>
+                    <small>Impostazioni standard</small>
+                </button>
+            </div>
+            <p id="sceneMessage" class="scene-message">Seleziona una modalità per iniziare.</p>
+        </section>
+
+        <section class="section" id="energy">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ENERGY MONITOR</p>
+                    <h2>Monitoraggio energetico</h2>
+                </div>
+                <span class="section-badge">SIMULAZIONE</span>
+            </div>
+
+            <div class="energy-panel">
+                <div class="energy-info">
+                    <p>CONSUMO ATTUALE STIMATO</p>
+                    <h2><span id="energyBig">0.00</span> <small>kW</small></h2>
+                    <span class="energy-note">In base ai dispositivi attivi</span>
+                </div>
+                <div class="chart">
+                    <div class="bar-item"><div class="bar" style="height:35%"></div><span>LUN</span></div>
+                    <div class="bar-item"><div class="bar" style="height:55%"></div><span>MAR</span></div>
+                    <div class="bar-item"><div class="bar" style="height:42%"></div><span>MER</span></div>
+                    <div class="bar-item"><div class="bar" style="height:75%"></div><span>GIO</span></div>
+                    <div class="bar-item"><div class="bar" style="height:60%"></div><span>VEN</span></div>
+                    <div class="bar-item"><div class="bar" style="height:90%"></div><span>SAB</span></div>
+                    <div class="bar-item"><div class="bar" style="height:48%"></div><span>DOM</span></div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <b>⚡ NEON HOME PRO</b>
+            <p>SMART HOME CONTROL SYSTEM · VERSION 2.0</p>
+            <p>PROGETTO DIMOSTRATIVO · 2026</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
