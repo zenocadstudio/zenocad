@@ -1,409 +1,317 @@
-// =====================================
-// NEON HOME PRO - SMART HOME SYSTEM
-// =====================================
 
-// STATO DELLA CASA
+// ==========================================
+// NEXUS — DIGITAL UNIVERSE
+// ==========================================
 
-const rooms = {
-    living: {
-        name: "Soggiorno",
-        icon: "🛋️",
-        light: false,
-        brightness: 70
-    },
-    kitchen: {
-        name: "Cucina",
-        icon: "🍽️",
-        light: false,
-        brightness: 70
-    },
-    bedroom: {
-        name: "Camera",
-        icon: "🛏️",
-        light: false,
-        brightness: 70
-    },
-    bathroom: {
-        name: "Bagno",
-        icon: "🚿",
-        light: false,
-        brightness: 70
-    }
+const planets = {
+  aurelia: {
+    name: "Aurelia",
+    number: "PLANET 001",
+    type: "Roccioso",
+    climate: "Temperato",
+    description: "Aurelia è un pianeta immaginario famoso per le sue enormi tempeste dorate. Le sue montagne riflettono la luce di una stella lontana e i suoi deserti sembrano brillare durante la notte.",
+    gradient: "radial-gradient(circle at 30% 25%, #fff0a8, #e99a54 40%, #874b74 80%)",
+    glow: "#efa65f"
+  },
+  nyx: {
+    name: "Nyx",
+    number: "PLANET 002",
+    type: "Oscuro",
+    climate: "Freddo",
+    description: "Nyx è un mondo misterioso, avvolto da una gigantesca atmosfera viola. Si dice che nel suo cielo siano visibili aurore luminose che durano per settimane.",
+    gradient: "radial-gradient(circle at 30% 25%, #d9b6ff, #7548c5 45%, #17102c 85%)",
+    glow: "#9b6bff"
+  },
+  oceanis: {
+    name: "Oceanis",
+    number: "PLANET 003",
+    type: "Oceanico",
+    climate: "Umido",
+    description: "Oceanis è ricoperto da un oceano immenso. Non esistono continenti conosciuti: solo isole galleggianti e nuvole che riflettono il colore del mare.",
+    gradient: "radial-gradient(circle at 30% 25%, #b4f4ff, #2889ce 45%, #10244f 85%)",
+    glow: "#45baff"
+  },
+  ignis: {
+    name: "Ignis",
+    number: "PLANET 004",
+    type: "Vulcanico",
+    climate: "Estremo",
+    description: "Ignis è un pianeta immaginario ricco di montagne vulcaniche. Dall'orbita si possono osservare grandi fiumi luminosi che attraversano la sua superficie.",
+    gradient: "radial-gradient(circle at 30% 25%, #ffdf9a, #f15b35 45%, #501b35 85%)",
+    glow: "#ff663d"
+  },
+  glacius: {
+    name: "Glacius",
+    number: "PLANET 005",
+    type: "Ghiacciato",
+    climate: "Glaciale",
+    description: "Glacius è un pianeta ricoperto di ghiaccio azzurro. Le sue enormi distese riflettono la luce delle stelle, creando paesaggi luminosi e silenziosi.",
+    gradient: "radial-gradient(circle at 30% 25%, #ffffff, #8de5fa 45%, #3660a4 85%)",
+    glow: "#8de5fa"
+  },
+  verdantis: {
+    name: "Verdantis",
+    number: "PLANET 006",
+    type: "Naturale",
+    climate: "Tropicale",
+    description: "Verdantis è un mondo immaginario pieno di foreste gigantesche. Le piante producono una luce verde naturale e il cielo assume sfumature turchesi.",
+    gradient: "radial-gradient(circle at 30% 25%, #c6ffad, #4aaf71 45%, #163b49 85%)",
+    glow: "#6de69b"
+  }
 };
 
-let currentRoom = "living";
-let fanOn = false;
-let securityOn = false;
-let temperature = 22;
-let fanSpeed = 1;
+// ==========================================
+// MENU MOBILE
+// ==========================================
 
-// =====================================
-// OROLOGIO E DATA
-// =====================================
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
 
-function updateClock() {
-    const now = new Date();
+menuButton.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
 
-    document.getElementById("clock").textContent =
-        now.toLocaleTimeString("it-IT");
+  menuButton.textContent = navLinks.classList.contains("open")
+    ? "✕"
+    : "☰";
+});
 
-    document.getElementById("date").textContent =
-        now.toLocaleDateString("it-IT", {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-        });
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuButton.textContent = "☰";
+  });
+});
+
+// ==========================================
+// RICERCA PIANETI
+// ==========================================
+
+const searchInput = document.getElementById("planetSearch");
+const planetCards = document.querySelectorAll(".planet-card");
+const emptyMessage = document.getElementById("emptyMessage");
+const planetCount = document.getElementById("planetCount");
+
+function searchPlanets() {
+  const query = searchInput.value.trim().toLowerCase();
+  let visible = 0;
+
+  planetCards.forEach(card => {
+    const matches = card.textContent.toLowerCase().includes(query);
+
+    card.style.display = matches ? "" : "none";
+
+    if (matches) visible++;
+  });
+
+  planetCount.textContent = String(visible).padStart(2, "0");
+  emptyMessage.hidden = visible !== 0;
 }
 
-updateClock();
-setInterval(updateClock, 1000);
+searchInput.addEventListener("input", searchPlanets);
 
-// =====================================
-// SELEZIONE DELLE STANZE
-// =====================================
+// ==========================================
+// MODAL PIANETI
+// ==========================================
 
-function selectRoom(roomId) {
-    currentRoom = roomId;
+const modal = document.getElementById("planetModal");
+const modalBackdrop = document.getElementById("modalBackdrop");
+const modalClose = document.getElementById("modalClose");
+const modalDone = document.getElementById("modalDone");
 
-    document.querySelectorAll(".room").forEach(room => {
-        room.classList.remove("selected");
-    });
+function openPlanet(id) {
+  const planet = planets[id];
 
-    const roomButtons = {
-        living: ".room-living",
-        kitchen: ".room-kitchen",
-        bedroom: ".room-bedroom",
-        bathroom: ".room-bathroom"
-    };
+  if (!planet) return;
 
-    document.querySelector(roomButtons[roomId])
-        .classList.add("selected");
+  document.getElementById("modalTitle").textContent = planet.name;
+  document.getElementById("modalNumber").textContent = planet.number;
+  document.getElementById("modalDescription").textContent = planet.description;
+  document.getElementById("modalType").textContent = planet.type;
+  document.getElementById("modalClimate").textContent = planet.climate;
 
-    const room = rooms[roomId];
+  const modalPlanet = document.getElementById("modalPlanet");
 
-    document.getElementById("roomIcon").textContent = room.icon;
-    document.getElementById("roomName").textContent = room.name;
+  modalPlanet.innerHTML = "<div></div>";
+  modalPlanet.firstElementChild.style.setProperty(
+    "--planet-gradient",
+    planet.gradient
+  );
+  modalPlanet.firstElementChild.style.setProperty(
+    "--planet-glow",
+    planet.glow
+  );
 
-    document.getElementById("brightness").value =
-        room.brightness;
+  modal.classList.add("active");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
 
-    document.getElementById("brightnessValue").textContent =
-        room.brightness + "%";
-
-    updateRoomDisplay();
-    updateStats();
+  modalClose.focus();
 }
 
-// =====================================
-// CONTROLLO DELLE LUCI
-// =====================================
-
-function toggleLight() {
-    const room = rooms[currentRoom];
-
-    room.light = !room.light;
-
-    updateRoomDisplay();
-    updateIndicators();
-    updateStats();
+function closePlanet() {
+  modal.classList.remove("active");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
 }
 
-function changeBrightness() {
-    const value = Number(
-        document.getElementById("brightness").value
-    );
+document.querySelectorAll("[data-open]").forEach(button => {
+  button.addEventListener("click", () => {
+    openPlanet(button.dataset.open);
+  });
+});
 
-    rooms[currentRoom].brightness = value;
+modalClose.addEventListener("click", closePlanet);
+modalDone.addEventListener("click", closePlanet);
+modalBackdrop.addEventListener("click", closePlanet);
 
-    document.getElementById("brightnessValue").textContent =
-        value + "%";
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closePlanet();
+});
 
-    updateStats();
+// ==========================================
+// CURIOSITÀ SPAZIALI
+// ==========================================
+
+const facts = [
+  "La luce del Sole impiega circa 8 minuti e 20 secondi per raggiungere la Terra.",
+  "Giove è il pianeta più grande del Sistema Solare.",
+  "Un giorno su Venere dura più di un suo anno.",
+  "Saturno è famoso per i suoi spettacolari anelli.",
+  "La Via Lattea contiene un numero enorme di stelle.",
+  "La Luna si allontana lentamente dalla Terra.",
+  "Marte ospita Olympus Mons, uno dei vulcani più grandi conosciuti.",
+  "Lo spazio non è completamente vuoto: contiene gas, polveri e particelle.",
+  "Le stelle possono avere colori diversi in base alla loro temperatura.",
+  "Nettuno è conosciuto per i suoi venti estremamente veloci."
+];
+
+const factText = document.getElementById("factText");
+const factButton = document.getElementById("factButton");
+
+let previousFact = -1;
+
+function newFact() {
+  let index;
+
+  do {
+    index = Math.floor(Math.random() * facts.length);
+  } while (index === previousFact && facts.length > 1);
+
+  previousFact = index;
+
+  factText.style.opacity = "0";
+
+  setTimeout(() => {
+    factText.textContent = facts[index];
+    factText.style.opacity = "1";
+  }, 180);
 }
 
-function updateRoomDisplay() {
-    const room = rooms[currentRoom];
+factText.style.transition = "opacity .2s ease";
+factButton.addEventListener("click", newFact);
 
-    document.getElementById("lightText").textContent =
-        room.light ? "Luce accesa" : "Luce spenta";
+// ==========================================
+// PARTICELLE E STELLE
+// ==========================================
 
-    document.getElementById("lightCircle")
-        .classList.toggle("on", room.light);
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
 
-    document.getElementById("lightSwitch")
-        .classList.toggle("on", room.light);
+let stars = [];
+let animationFrame;
+let width = 0;
+let height = 0;
 
-    document.getElementById("roomState").textContent =
-        room.light ? "ATTIVO" : "STANDBY";
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+function resizeCanvas() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  createStars();
 }
 
-// =====================================
-// INDICATORI DELLA PIANTINA
-// =====================================
+function createStars() {
+  const amount = Math.min(
+    180,
+    Math.floor((width * height) / 6500)
+  );
 
-function updateIndicators() {
-    Object.keys(rooms).forEach(id => {
-        const indicator = document.getElementById(
-            id + "Indicator"
-        );
-
-        indicator.textContent =
-            rooms[id].light ? "● ON" : "● OFF";
-
-        indicator.classList.toggle(
-            "on",
-            rooms[id].light
-        );
-    });
+  stars = Array.from({ length: amount }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    size: Math.random() * 1.5 + 0.3,
+    alpha: Math.random() * 0.7 + 0.2,
+    speed: Math.random() * 0.25 + 0.03
+  }));
 }
 
-// =====================================
-// TEMPERATURA
-// =====================================
+function drawStars() {
+  ctx.clearRect(0, 0, width, height);
 
-function changeTemp() {
-    temperature = Number(
-        document.getElementById("temperature").value
-    );
+  stars.forEach(star => {
+    star.alpha += (Math.random() - 0.5) * 0.025;
+    star.alpha = Math.max(0.15, Math.min(0.9, star.alpha));
 
-    document.getElementById("tempValue").textContent =
-        temperature;
+    if (!reducedMotion) {
+      star.y -= star.speed;
 
-    updateStats();
-}
-
-// =====================================
-// VENTILATORE
-// =====================================
-
-function toggleFan() {
-    fanOn = !fanOn;
-
-    document.getElementById("fanText").textContent =
-        fanOn ? "Ventilatore acceso" : "Ventilatore spento";
-
-    document.getElementById("fanButton").textContent =
-        fanOn ? "SPEGNI VENTOLA" : "ATTIVA VENTOLA";
-
-    document.getElementById("fanButton")
-        .classList.toggle("active", fanOn);
-
-    updateStats();
-}
-
-function changeFanSpeed() {
-    fanSpeed = Number(
-        document.getElementById("fanSpeed").value
-    );
-
-    document.getElementById("fanSpeedValue").textContent =
-        fanSpeed;
-
-    updateStats();
-}
-
-// =====================================
-// SISTEMA DI SICUREZZA
-// =====================================
-
-function toggleSecurity() {
-    securityOn = !securityOn;
-
-    document.getElementById("alarmText").textContent =
-        securityOn ? "Protezione attiva" : "Sistema disattivato";
-
-    document.getElementById("alarmButton").textContent =
-        securityOn ? "DISATTIVA ALLARME" : "ATTIVA ALLARME";
-
-    document.getElementById("alarmButton")
-        .classList.toggle("active", securityOn);
-
-    updateStats();
-}
-
-// =====================================
-// MODALITA' AUTOMATICHE
-// =====================================
-
-function setScene(scene) {
-
-    // Prima azzeriamo tutte le selezioni
-
-    document.querySelectorAll(".scene").forEach(button => {
-        button.classList.remove("selected");
-    });
-
-    const buttons = document.querySelectorAll(".scene");
-
-    const sceneIndexes = {
-        relax: 0,
-        night: 1,
-        away: 2,
-        normal: 3
-    };
-
-    buttons[sceneIndexes[scene]].classList.add("selected");
-
-    if (scene === "relax") {
-
-        // Soggiorno acceso con luce soffusa
-
-        Object.keys(rooms).forEach(id => {
-            rooms[id].light = false;
-        });
-
-        rooms.living.light = true;
-        rooms.living.brightness = 35;
-
-        temperature = 22;
-        fanOn = false;
-        securityOn = false;
-
-        document.getElementById("sceneMessage").textContent =
-            "🌙 Modalità relax attivata!";
-
-    } else if (scene === "night") {
-
-        // Tutte le luci spente
-
-        Object.keys(rooms).forEach(id => {
-            rooms[id].light = false;
-        });
-
-        fanOn = false;
-        securityOn = true;
-
-        document.getElementById("sceneMessage").textContent =
-            "🌃 Modalità notte attivata!";
-
-    } else if (scene === "away") {
-
-        // Casa vuota: luci spente e sicurezza attiva
-
-        Object.keys(rooms).forEach(id => {
-            rooms[id].light = false;
-        });
-
-        fanOn = false;
-        securityOn = true;
-
-        document.getElementById("sceneMessage").textContent =
-            "🚪 Modalità fuori casa attivata!";
-
-    } else if (scene === "normal") {
-
-        // Impostazioni standard
-
-        Object.keys(rooms).forEach(id => {
-            rooms[id].light = false;
-            rooms[id].brightness = 70;
-        });
-
-        temperature = 22;
-        fanOn = false;
-        securityOn = false;
-
-        document.getElementById("sceneMessage").textContent =
-            "☀️ Modalità normale attivata!";
+      if (star.y < 0) {
+        star.y = height;
+        star.x = Math.random() * width;
+      }
     }
 
-    // Aggiorniamo tutti i controlli
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
 
-    document.getElementById("temperature").value =
-        temperature;
+    ctx.fillStyle = `rgba(200, 220, 255, ${star.alpha})`;
+    ctx.fill();
+  });
 
-    document.getElementById("tempValue").textContent =
-        temperature;
-
-    document.getElementById("fanText").textContent =
-        fanOn ? "Ventilatore acceso" : "Ventilatore spento";
-
-    document.getElementById("fanButton").textContent =
-        fanOn ? "SPEGNI VENTOLA" : "ATTIVA VENTOLA";
-
-    document.getElementById("fanButton")
-        .classList.toggle("active", fanOn);
-
-    document.getElementById("alarmText").textContent =
-        securityOn ? "Protezione attiva" : "Sistema disattivato";
-
-    document.getElementById("alarmButton").textContent =
-        securityOn ? "DISATTIVA ALLARME" : "ATTIVA ALLARME";
-
-    document.getElementById("alarmButton")
-        .classList.toggle("active", securityOn);
-
-    document.getElementById("securityStat").textContent =
-        securityOn ? "ON" : "OFF";
-
-    document.getElementById("brightness").value =
-        rooms[currentRoom].brightness;
-
-    document.getElementById("brightnessValue").textContent =
-        rooms[currentRoom].brightness + "%";
-
-    updateRoomDisplay();
-    updateIndicators();
-    updateStats();
+  if (!reducedMotion) {
+    animationFrame = requestAnimationFrame(drawStars);
+  }
 }
 
-// =====================================
-// AGGIORNAMENTO STATISTICHE
-// =====================================
+window.addEventListener("resize", resizeCanvas);
 
-function updateStats() {
+resizeCanvas();
+drawStars();
 
-    const activeLights = Object.values(rooms)
-        .filter(room => room.light).length;
+// ==========================================
+// TORNA IN ALTO
+// ==========================================
 
-    const activeDevices =
-        activeLights +
-        (fanOn ? 1 : 0) +
-        (securityOn ? 1 : 0);
+const topButton = document.getElementById("topButton");
 
-    const lightEnergy = Object.values(rooms).reduce(
-        (total, room) => {
-            return total + (
-                room.light
-                    ? 0.06 * room.brightness / 100
-                    : 0
-            );
-        },
-        0
-    );
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 500) {
+    topButton.classList.add("visible");
+  } else {
+    topButton.classList.remove("visible");
+  }
+});
 
-    const fanEnergy = fanOn
-        ? 0.04 * fanSpeed
-        : 0;
+topButton.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: reducedMotion ? "auto" : "smooth"
+  });
+});
 
-    const securityEnergy = securityOn ? 0.02 : 0;
+// ==========================================
+// ANNO AUTOMATICO NELLA CONSOLE
+// ==========================================
 
-    const totalEnergy =
-        lightEnergy + fanEnergy + securityEnergy;
-
-    document.getElementById("activeCount").textContent =
-        activeDevices;
-
-    document.getElementById("tempStat").textContent =
-        temperature;
-
-    document.getElementById("energyStat").textContent =
-        totalEnergy.toFixed(2);
-
-    document.getElementById("energyBig").textContent =
-        totalEnergy.toFixed(2);
-
-    document.getElementById("securityStat").textContent =
-        securityOn ? "ON" : "OFF";
-}
-
-// =====================================
-// AVVIO DEL SISTEMA
-// =====================================
-
-selectRoom("living");
-updateIndicators();
-updateStats();
-
-console.log("NEON HOME PRO avviata correttamente!");
+console.log("✦ NEXUS Digital Universe avviato.");
+console.log("Esplora i pianeti e scopri l'universo!");
